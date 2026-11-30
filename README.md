@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Godlike DLC — сайт клона systemdlc.com
 
-## Getting Started
+Next.js 16 (App Router), TypeScript, Tailwind 4, ч/б/серый дизайн, SVG-анимации интро и заголовка, HUD-фон с canvas-дымкой и перетаскиваемыми виджетами.
 
-First, run the development server:
+## Локальный запуск
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # статическая сборка в out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Деплой на GitHub Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Создай репозиторий на GitHub (можно приватный).
+2. В папке проекта:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+git remote add origin https://github.com/madararaze/godlikedlc.git
+git add .
+git commit -m "Godlike DLC: initial deploy"
+git push -u origin master
+```
 
-## Learn More
+3. В репозитории: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
+4. Workflow `.github/workflows/deploy.yml` сам соберёт проект и задеплоит `out/` на Pages.
+5. Сайт будет доступен по адресу `https://madararaze.github.io/godlikedlc/`.
 
-To learn more about Next.js, take a look at the following resources:
+### Если используешь подпапку репозитория
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Для нашего репозитория уже выставлено `NEXT_PUBLIC_BASE_PATH=/godlikedlc` в `.github/workflows/deploy.yml`. Все внутренние ссылки и ассеты получают этот префикс автоматически. Если сменишь имя репозитория — обнови это значение.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Кастомный домен
 
-## Deploy on Vercel
+Подключи свой домен в **Settings → Pages → Custom domain**. Файл `public/.nojekyll` уже добавлен — он отключает обработку Jekyll и сохраняет `_next/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Важно
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `cacheComponents` / `partialPrefetching` отключены: эти возможности несовместимы с `output: export` (PPR cannot be enabled in export mode).
+- `images.unoptimized: true` — обязательно для статического экспорта (нет сервера оптимизации изображений).
+- Авторизация и действия демо-режимовые, состояние хранится в `localStorage` (`godlike_auth`, `godlike_email`, `godlike_cookie`).
