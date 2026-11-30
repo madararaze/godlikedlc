@@ -19,7 +19,7 @@ npm run build    # статическая сборка в out/
 git remote add origin https://github.com/madararaze/godlikedlc.git
 git add .
 git commit -m "Godlike DLC: initial deploy"
-git push -u origin master
+git push -u origin main
 ```
 
 3. В репозитории: **Settings → Pages → Build and deployment → Source = GitHub Actions**.
